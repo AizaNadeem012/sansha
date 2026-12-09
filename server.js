@@ -67,9 +67,14 @@ function serveStaticAsset(res, reqPath) {
   });
 }
 
-const server = http.createServer((req, res) => {
-  const parsed = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
+function handleRequest(req, res) {
+  const parsed = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+  let rawPath = parsed.pathname || '/';
+  if (rawPath === '/api/index') {
+    const rewrittenPath = parsed.searchParams.get('__path');
+    rawPath = rewrittenPath ? (rewrittenPath.startsWith('/') ? rewrittenPath : '/' + rewrittenPath) : '/';
+  }
+  const pathname = rawPath.replace(/\/+$/, '') || '/';
 
   if (pathname.startsWith('/assets/')) {
     serveStaticAsset(res, pathname);
@@ -119,8 +124,14 @@ const server = http.createServer((req, res) => {
   }
 
   sendHtml(res, 404, renderHomepage());
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`SanSha Beauty Lounge server listening at http://${HOST}:${PORT}/`);
-});
+const server = http.createServer(handleRequest);
+
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`SanSha Beauty Lounge server listening at http://${HOST}:${PORT}/`);
+  });
+}
+
+module.exports = handleRequest;
