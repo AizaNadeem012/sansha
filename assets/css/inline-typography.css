@@ -1,0 +1,61 @@
+@font-face {
+  font-family: "MV Cinzel Decorative";
+  src: url("/assets/fonts/CinzelDecorative-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MV Cinzel Decorative";
+  src: url("/assets/fonts/CinzelDecorative-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MV Cinzel Decorative";
+  src: url("/assets/fonts/CinzelDecorative-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+#mv-site.mv-site,
+#mv-site.mv-site :is(h1,h2,h3,h4,h5,h6,p,a,span,small,strong,em,b,i,li,label,blockquote,button,input,select,textarea,option,summary,figcaption,td,th) {
+  font-family: "MV Cinzel Decorative", Georgia, serif !important;
+}
+#mv-site.mv-site button,
+#mv-site.mv-site input,
+#mv-site.mv-site select,
+#mv-site.mv-site textarea {
+  font-family: "MV Cinzel Decorative", Georgia, serif !important;
+}
+#mv-site.mv-site .mv-price-tag,
+#mv-site.mv-site .mv-ticket-figures {
+  font-family: "MV Cinzel Decorative", Georgia, serif !important;
+}
+#mv-site.mv-site .mv-copyright {
+  font-family: 'DM Sans', 'Montserrat', Arial, sans-serif !important;
+}
+
+/* mv-standalone-critical */
+html[lang="en"],
+body.mv-isolated,
+#mv-site.mv-site {
+  direction: ltr !important;
+  text-align: left !important;
+}
+body.mv-isolated {
+  margin: 0 !important;
+  background: #080808 !important;
+}
+#mv-site.mv-site {
+  color: #f8f5f1;
+  min-height: 100vh;
+}
+#mv-site.mv-site * {
+  box-sizing: border-box;
+}
+#mv-site.mv-site img {
+  max-width: 100%;
+}

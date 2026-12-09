@@ -1,0 +1,10 @@
+{
+  "name": "sansha-beauty-lounge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SanSha Beauty Lounge website preserving the Medivine visual design system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
