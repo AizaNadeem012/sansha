@@ -4,3 +4,5 @@ Thumbs.db
 *.log
 npm-debug.log*
 .env
+.netlify/
+netlify-dist/

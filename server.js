@@ -67,63 +67,67 @@ function serveStaticAsset(res, reqPath) {
   });
 }
 
-function handleRequest(req, res) {
-  const parsed = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+function resolveRoute(rawUrl, host = 'localhost') {
+  const parsed = new URL(rawUrl || '/', `http://${host || 'localhost'}`);
   let rawPath = parsed.pathname || '/';
+
   if (rawPath === '/api/index') {
     const rewrittenPath = parsed.searchParams.get('__path');
     rawPath = rewrittenPath ? (rewrittenPath.startsWith('/') ? rewrittenPath : '/' + rewrittenPath) : '/';
+  } else if (rawPath.startsWith('/.netlify/functions/server')) {
+    const subPath = rawPath.slice('/.netlify/functions/server'.length);
+    rawPath = subPath || '/';
   }
+
   const pathname = rawPath.replace(/\/+$/, '') || '/';
 
   if (pathname.startsWith('/assets/')) {
-    serveStaticAsset(res, pathname);
-    return;
+    return { kind: 'asset', pathname };
   }
 
   const view = parsed.searchParams.get('mv_view');
   const category = parsed.searchParams.get('mv_category');
 
   if (view === 'services' || pathname === '/services') {
-    sendHtml(res, 200, renderServicesPage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderServicesPage() };
   }
   if (view === 'prices' || pathname === '/prices' || pathname === '/faq') {
-    sendHtml(res, 200, renderPricesPage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderPricesPage() };
   }
   if (view === 'gallery' || pathname === '/gallery') {
-    sendHtml(res, 200, renderGalleryPage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderGalleryPage() };
   }
   if (view === 'about' || pathname === '/about' || pathname === '/contact') {
-    sendHtml(res, 200, renderAboutPage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderAboutPage() };
   }
   if (view === 'hair-studio' || pathname === '/hair-studio') {
-    sendHtml(res, 200, renderHairStudioPage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderHairStudioPage() };
   }
   if (view === 'bridal-planner' || pathname === '/bridal-planner') {
-    sendHtml(res, 200, renderBridalPlannerPage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderBridalPlannerPage() };
   }
   if (view === 'service') {
-    sendHtml(res, 200, renderServiceCategoryPage(category || 'hair'));
-    return;
+    return { kind: 'html', statusCode: 200, html: renderServiceCategoryPage(category || 'hair') };
   }
   if (pathname.startsWith('/service/')) {
     const slug = pathname.slice('/service/'.length);
-    sendHtml(res, 200, renderServiceCategoryPage(slug || 'hair'));
-    return;
+    return { kind: 'html', statusCode: 200, html: renderServiceCategoryPage(slug || 'hair') };
   }
 
   if (pathname === '/' || pathname === '/index.html') {
-    sendHtml(res, 200, renderHomepage());
-    return;
+    return { kind: 'html', statusCode: 200, html: renderHomepage() };
   }
 
-  sendHtml(res, 404, renderHomepage());
+  return { kind: 'html', statusCode: 404, html: renderHomepage() };
+}
+
+function handleRequest(req, res) {
+  const result = resolveRoute(req.url, req.headers.host);
+  if (result.kind === 'asset') {
+    serveStaticAsset(res, result.pathname);
+    return;
+  }
+  sendHtml(res, result.statusCode, result.html);
 }
 
 const server = http.createServer(handleRequest);
@@ -135,3 +139,5 @@ if (require.main === module) {
 }
 
 module.exports = handleRequest;
+module.exports.handleRequest = handleRequest;
+module.exports.resolveRoute = resolveRoute;
