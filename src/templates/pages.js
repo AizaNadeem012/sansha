@@ -32,15 +32,15 @@ const {
 function renderServiceCard(cat, titleTag = 'h3') {
   const titleClass = titleTag === 'h2' ? ' class="mv-service-card-title"' : '';
   return `<article class="mv-service-card">
-    <a class="mv-service-image-link" href="/?mv_view=service&amp;mv_category=${escapeHtml(cat.slug)}">
+    <a class="mv-service-image-link" href="/service/${escapeHtml(cat.slug)}">
       <img src="${escapeHtml(cat.image)}" alt="${escapeHtml(cat.title)} at ${escapeHtml(BUSINESS_NAME)}" loading="lazy" decoding="async">
     </a>
     <div class="mv-service-caption">
-      <a class="mv-service-caption-text" href="/?mv_view=service&amp;mv_category=${escapeHtml(cat.slug)}">
+      <a class="mv-service-caption-text" href="/service/${escapeHtml(cat.slug)}">
         <${titleTag}${titleClass}>${escapeHtml(cat.title)}</${titleTag}>
         <p>${escapeHtml(cat.subtitle)}</p>
       </a>
-      <a class="mv-circle-btn" href="/?mv_view=service&amp;mv_category=${escapeHtml(cat.slug)}" aria-label="Explore ${escapeHtml(cat.title)}">${SVGS.arrow}</a>
+      <a class="mv-circle-btn" href="/service/${escapeHtml(cat.slug)}" aria-label="Explore ${escapeHtml(cat.title)}">${SVGS.arrow}</a>
     </div>
   </article>`;
 }
@@ -172,10 +172,10 @@ function renderTreatwellBrowser({ activeMajor = 'ALL', showFilters = true, isPri
 
   const filtersHtml = showFilters
     ? `<div class="mv-tw-filters" role="navigation" aria-label="Filter by main category">
-        <button type="button" class="mv-tw-filter${activeMajor === 'ALL' ? ' is-active' : ''}" data-mv-tw-filter="ALL" data-mv-tw-url="/?mv_view=prices" aria-pressed="${activeMajor === 'ALL' ? 'true' : 'false'}"><span class="mv-tw-filter-icon" aria-hidden="true">✦</span>All</button>
+        <button type="button" class="mv-tw-filter${activeMajor === 'ALL' ? ' is-active' : ''}" data-mv-tw-filter="ALL" data-mv-tw-url="/prices" aria-pressed="${activeMajor === 'ALL' ? 'true' : 'false'}"><span class="mv-tw-filter-icon" aria-hidden="true">✦</span>All</button>
         ${SERVICE_CATEGORIES.map((cat) => {
           const isActive = activeMajor === cat.major;
-          return `<button type="button" class="mv-tw-filter${isActive ? ' is-active' : ''}" data-mv-tw-filter="${escapeHtml(cat.major)}" data-mv-tw-url="/?mv_view=service&amp;mv_category=${escapeHtml(cat.slug)}" aria-pressed="${isActive ? 'true' : 'false'}"><span class="mv-tw-filter-icon" aria-hidden="true">${cat.icon}</span>${escapeHtml(cat.filterLabel)}</button>`;
+          return `<button type="button" class="mv-tw-filter${isActive ? ' is-active' : ''}" data-mv-tw-filter="${escapeHtml(cat.major)}" data-mv-tw-url="/service/${escapeHtml(cat.slug)}" aria-pressed="${isActive ? 'true' : 'false'}"><span class="mv-tw-filter-icon" aria-hidden="true">${cat.icon}</span>${escapeHtml(cat.filterLabel)}</button>`;
         }).join('')}
       </div>`
     : '';
@@ -274,8 +274,8 @@ function renderHomepage() {
           <h2>Sixteen Services Under One Roof.<span class="mv-title-line"></span></h2>
         </div>
         <div class="mv-services-actions" aria-label="Explore services and pricing">
-          <a href="/?mv_view=services" class="mv-view-link">EXPLORE OUR SERVICES ${SVGS.arrow}</a>
-          <a href="/?mv_view=prices" class="mv-view-link mv-view-price-link">PRICES &amp; FAQ ${SVGS.arrow}</a>
+          <a href="/services" class="mv-view-link">EXPLORE OUR SERVICES ${SVGS.arrow}</a>
+          <a href="/prices" class="mv-view-link mv-view-price-link">PRICES &amp; FAQ ${SVGS.arrow}</a>
         </div>
       </div>
     </div>
@@ -298,7 +298,7 @@ function renderHomepage() {
         <div>${SVGS.checkCircle}<span>Real Salon Photos &amp; Work</span></div>
         <div>${SVGS.checkCircle}<span>Open 7 Days: 10 AM – 7:30 PM</span></div>
       </div>
-      <a href="/?mv_view=about" class="mv-outline-btn mv-about-btn">ABOUT &amp; FAQ ${SVGS.arrow}</a>
+      <a href="/about" class="mv-outline-btn mv-about-btn">ABOUT &amp; FAQ ${SVGS.arrow}</a>
     </div>
   </section>
 
@@ -310,7 +310,7 @@ function renderHomepage() {
           <h2>Real Beauty. Real Salon Work.<span class="mv-title-line"></span></h2>
           <p class="mv-gallery-subtitle">Unretouched bridal looks, hair colour, mehndi, and private suites at our Phase 2, Hayatabad studio.</p>
         </div>
-        <a href="/?mv_view=gallery" class="mv-view-link">VIEW FULL GALLERY ${SVGS.arrow}</a>
+        <a href="/gallery" class="mv-view-link">VIEW FULL GALLERY ${SVGS.arrow}</a>
       </div>
     </div>
     ${renderGalleryFilters('home')}
@@ -383,13 +383,13 @@ function renderServicesPage() {
         <p class="mv-kicker">INTERACTIVE PREVIEW</p>
         <h2>Virtual Hair Colour Studio</h2>
         <p>Upload your hair photograph privately in your browser to preview Chocolate Brown, Caramel, Honey Blonde, Burgundy, Copper, Jet Black, and Balayage shades.</p>
-        <a class="mv-gold-btn" href="/?mv_view=hair-studio">OPEN HAIR COLOUR STUDIO ${SVGS.arrow}</a>
+        <a class="mv-gold-btn" href="/hair-studio">OPEN HAIR COLOUR STUDIO ${SVGS.arrow}</a>
       </div>
       <div class="mv-promo-card">
         <p class="mv-kicker">WEDDING CONCIERGE</p>
         <h2>Bridal Inspiration Planner</h2>
         <p>Explore genuine SanSha bridal makeup, hairstyles, nail care, and mehndi looks, save your inspiration board, and send your wedding request on WhatsApp.</p>
-        <a class="mv-gold-btn" href="/?mv_view=bridal-planner">OPEN BRIDAL PLANNER ${SVGS.arrow}</a>
+        <a class="mv-gold-btn" href="/bridal-planner">OPEN BRIDAL PLANNER ${SVGS.arrow}</a>
       </div>
     </section>
   </main>
@@ -422,16 +422,16 @@ function renderServiceCategoryPage(categorySlug) {
       <p>${escapeHtml(cat.subtitle)}</p>
       ${
         cat.slug === 'hair'
-          ? `<div style="margin-top:20px;"><a class="mv-outline-btn" href="/?mv_view=hair-studio">TRY VIRTUAL HAIR COLOUR STUDIO ${SVGS.arrow}</a></div>`
+          ? `<div style="margin-top:20px;"><a class="mv-outline-btn" href="/hair-studio">TRY VIRTUAL HAIR COLOUR STUDIO ${SVGS.arrow}</a></div>`
           : cat.slug === 'makeup'
-          ? `<div style="margin-top:20px;"><a class="mv-outline-btn" href="/?mv_view=bridal-planner">OPEN BRIDAL INSPIRATION PLANNER ${SVGS.arrow}</a></div>`
+          ? `<div style="margin-top:20px;"><a class="mv-outline-btn" href="/bridal-planner">OPEN BRIDAL INSPIRATION PLANNER ${SVGS.arrow}</a></div>`
           : ''
       }
     </div>
     ${renderTreatwellBrowser({ activeMajor: cat.major, showFilters: true, isPriceOnly: false })}
   </main>
   <footer class="mv-directory-footer">
-    <a href="/?mv_view=services">← Back to All Services</a>
+    <a href="/services">← Back to All Services</a>
     <span>SANSHA BEAUTY LOUNGE · WHATSAPP ${escapeHtml(WHATSAPP_DISPLAY)}</span>
   </footer>`;
 
@@ -685,7 +685,7 @@ function renderHairStudioPage() {
     </section>
   </main>
   <footer class="mv-directory-footer">
-    <a href="/?mv_view=service&amp;mv_category=hair">← Back to Hair Services</a>
+    <a href="/service/hair">← Back to Hair Services</a>
     <span>SANSHA BEAUTY LOUNGE · WHATSAPP ${escapeHtml(WHATSAPP_DISPLAY)}</span>
   </footer>`;
 
@@ -814,7 +814,7 @@ function renderBridalPlannerPage() {
     </section>
   </main>
   <footer class="mv-directory-footer">
-    <a href="/?mv_view=service&amp;mv_category=makeup">← Back to Makeup &amp; Weddings</a>
+    <a href="/service/makeup">← Back to Makeup &amp; Weddings</a>
     <span>SANSHA BEAUTY LOUNGE · WHATSAPP ${escapeHtml(WHATSAPP_DISPLAY)}</span>
   </footer>`;
 

@@ -196,10 +196,10 @@ function renderHomeHeader() {
     <nav class="mv-nav" id="mv-primary-nav" aria-label="Main menu">
       <a class="mv-current" href="#home" data-mv-nav-section="home">Home</a>
       <a href="#services" data-mv-nav-section="services">Services</a>
-      <a href="/?mv_view=hair-studio">Hair Studio</a>
-      <a href="/?mv_view=bridal-planner">Bridal Planner</a>
-      <a href="/?mv_view=gallery">Gallery</a>
-      <a href="/?mv_view=about">About</a>
+      <a href="/hair-studio">Hair Studio</a>
+      <a href="/bridal-planner">Bridal Planner</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/about">About</a>
       <a href="#contact" data-mv-nav-section="contact">Contact</a>
     </nav>
     <a href="${PHONE_HREF}" class="mv-outline-btn mv-header-book" aria-label="Call ${escapeHtml(BUSINESS_NAME)} on ${escapeHtml(PHONE_DISPLAY)}">CALL NOW</a>
@@ -216,7 +216,7 @@ function renderSubpageHeader({ backHomeHref = '/', showAllServices = false, show
     <span class="mv-brand-subtitle">SANSHA BEAUTY LOUNGE</span>
   </a>
   <nav class="mv-detail-headlinks" aria-label="${escapeHtml(ariaLabel)}">
-    ${showAllServices ? '<a class="mv-back-link mv-back-services" href="/?mv_view=services">← All Services</a>' : ''}
+    ${showAllServices ? '<a class="mv-back-link mv-back-services" href="/services">← All Services</a>' : ''}
     <a class="mv-back-link mv-back-home" href="${escapeHtml(backHomeHref)}">← Back to Home</a>
     ${showBookNow ? `<a class="${escapeHtml(bookNowClass)}" href="${escapeHtml(buildWhatsAppHref())}" data-mv-inquire-service="" target="_blank" rel="noopener noreferrer">BOOK YOUR VISIT</a>` : ''}
   </nav>
